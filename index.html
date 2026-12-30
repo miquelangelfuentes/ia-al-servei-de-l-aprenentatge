@@ -6,23 +6,11 @@
   <meta name="description" content="Activitats d’aula i descriptors d’alfabetització en IA de Faktabaari, amb orientacions per al sistema educatiu català.">
   <title>La IA al servei de l’aprenentatge</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=footer-2">
+  <link rel="stylesheet" href="style.css?v=aula-2">
   <script defer src="assets/catalog.js?v=quotes-1"></script>
   <script defer src="adaptacio.js?v=quotes-1"></script>
   <script defer src="app.js?v=quotes-1"></script>
-<style>
-.cover-photo{margin:1.2rem 0 0;min-width:0}
-.cover-photo img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:.45rem}
-.cover-photo figcaption{font-size:.8rem;line-height:1.5;margin-top:.4rem;text-align:right}
-.cover-photo a{color:inherit;text-underline-offset:.18em}
-@media(min-width:54rem){
-.cover-layout{display:grid;grid-template-columns:minmax(0,1.58fr) minmax(0,1fr);align-items:center;gap:clamp(1.6rem,3vw,3rem)}
-.cover-layout h1{font-size:clamp(2.4rem,4.2vw,3.55rem);text-wrap:balance;line-height:1.06}
-.cover-photo{margin:0}
-.cover-photo img{aspect-ratio:4/3}
-}
-@media print{.cover-photo{display:none}.cover-layout{display:block}}
-</style>
+<style>@media print{.cover-photo{display:none}}</style>
 </head>
 <body>
   <a class="skip" href="#contingut">Aneu al contingut</a>
@@ -38,10 +26,9 @@
   </header>
   <main id="contingut" tabindex="-1" class="wrap">
     <section class="intro cover-layout" aria-labelledby="titular"><div>
-      <p class="project-source">Adaptació de Faktabaari EDU</p>
+      
       <h1 id="titular">La IA al servei de l’aprenentatge</h1>
-      <p>Activitats, descriptors i materials de Faktabaari EDU per desenvolupar l’alfabetització en intel·ligència artificial, amb orientacions per al context educatiu català.</p>
-      <p>L’alfabetització en IA implica comprendre com funcionen aquests sistemes, valorar-ne les respostes i prendre decisions informades sobre el seu ús. El projecte defensa la IA al servei del pensament humà. Moltes activitats es poden fer sense utilitzar cap eina d’IA.</p>
+      <p>Trieu una etapa i un àmbit per trobar activitats, descriptors i materials de Faktabaari EDU adaptats al context educatiu català.</p><p>Les propostes ajuden l’alumnat a entendre com funciona la IA, a valorar les respostes i a decidir quan fer-la servir. Moltes es poden fer sense eines d’IA.</p>
     </div><figure class="cover-photo"><img src="https://images.unsplash.com/photo-1548094990-c16ca90f1f0d?w=960&amp;q=80" alt="Portàtil, teclat i llibre damunt d’un escriptori blanc" referrerpolicy="no-referrer" fetchpriority="high"><figcaption>Foto de <a href="https://unsplash.com/photos/workspace-desk-with-keyboard-and-laptop-r3iAqHb7JWs">Patrik Michalicka</a> · <a href="https://unsplash.com/license" lang="en">Unsplash</a></figcaption></figure></section>
     <section id="cataleg" aria-labelledby="catalog-title">
       <h2 id="catalog-title" class="sr-only">Catàleg de recursos</h2>
@@ -56,7 +43,7 @@
           <h3 id="filter-title">Filtres</h3>
           <form id="filters" role="search" aria-label="Cerca al catàleg">
             <div class="filter-field" id="field-query">
-              <label for="query">Cerca per tema, títol o codi</label>
+              <label for="query">Cerca al catàleg</label>
               <input id="query" type="search" placeholder="p. ex., biaixos, INF-A01" autocomplete="off">
             </div>
             <div class="filter-field" id="field-level">
@@ -137,5 +124,88 @@
     </section>
   </main>
   <footer><div class="wrap footer"><span>Biblioteca d’IA</span> <span class="footer-links"><a href="https://www.gnu.org/licenses/gpl-3.0.html" target="_blank" rel="noopener noreferrer">Codi: GNU GPL v3</a> <span class="footer-separator" aria-hidden="true">|</span> <a href="https://creativecommons.org/licenses/by/4.0/deed.ca" target="_blank" rel="noopener noreferrer">Contingut adaptat: CC BY 4.0</a> <span class="footer-separator" aria-hidden="true">|</span> <a href="https://github.com/miquelangelfuentes/ia-al-servei-de-l-aprenentatge" target="_blank" rel="noopener noreferrer">Codi obert</a></span> <a href="#contingut">Torneu a dalt <svg class="footer-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12 7-7 7 7" /> <path d="M12 19V5" /></svg></a></div></footer>
+<script>
+;(() => {
+  const bar = document.querySelector('header .bar');
+  const nav = document.querySelector('header nav');
+  if (!bar || !nav) return;
+  const guide = nav.classList.contains('module-nav');
+  const toggle = document.createElement('button');
+  toggle.type = 'button';
+  toggle.className = 'nav-trigger';
+  nav.id ||= 'main-menu';
+  toggle.setAttribute('aria-controls', nav.id);
+  toggle.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>' + (guide ? 'Apartats' : 'Menú');
+  if (guide) bar.querySelector('.menu-actions').prepend(toggle);
+  else nav.before(toggle);
+  bar.classList.add('nav-ready');
+  const mobile = matchMedia(guide ? '(max-width:74rem)' : '(max-width:60rem)');
+  function expand(open) {
+    nav.hidden = !open;
+    toggle.setAttribute('aria-expanded', String(open));
+  }
+  toggle.onclick = () => expand(nav.hidden);
+  nav.addEventListener('click', e => {
+    if (mobile.matches && e.target.closest('a,button')) {
+      if(e.target.closest('button')) toggle.focus();
+      expand(false);
+    }
+  });
+  document.addEventListener('keydown', e => {
+    if(e.key==='Escape' && mobile.matches && !nav.hidden) { expand(false); toggle.focus(); }
+  });
+  mobile.addEventListener('change', () => expand(!mobile.matches));
+  expand(!mobile.matches);
+})();
+document.addEventListener('DOMContentLoaded', () => {
+  const form = document.getElementById('filters');
+  const tabs = document.getElementById('views');
+  if (!form || !tabs) return;
+  const more = document.createElement('button');
+  more.type = 'button';
+  more.id = 'show-filters';
+  form.prepend(more);
+  const fields = [...form.querySelectorAll('select')];
+  function compact(closed) {
+    form.classList.toggle('compact', closed);
+    more.setAttribute('aria-expanded', String(!closed));
+    const n = fields.filter(x => x.value && !x.closest('[hidden]')).length;
+    more.textContent = closed ? 'Filtres'+(n?' ('+n+')':'') : 'Amaga';
+  }
+  compact(true);
+  more.onclick = () => compact(!form.classList.contains('compact'));
+  const radios = [...tabs.querySelectorAll('input')];
+  function save(push) {
+    const url = new URL(location.href);
+    url.searchParams.set('vista', radios.find(x => x.checked).value);
+    for(const field of fields) {
+      if (field.value) url.searchParams.set(field.id, field.value);
+      else url.searchParams.delete(field.id);
+    }
+    history[push ? 'pushState' : 'replaceState'](null, '', url);
+    compact(form.classList.contains('compact'));
+  }
+  let restoring = false;
+  function restore() {
+    if(location.hash.startsWith('#fitxa=')) return;
+    restoring = true;
+    const params = new URLSearchParams(location.search);
+    const radio = radios.find(x => x.value===params.get('vista')) || radios[0];
+    radio.checked = true;
+    radio.dispatchEvent(new Event('change',{bubbles:true}));
+    for(const field of fields) {
+      const value = params.get(field.id);
+      field.value = [...field.options].some(o=>o.value===value) ? value : '';
+    }
+    form.dispatchEvent(new Event('input',{bubbles:true}));
+    compact(true);
+    restoring = false;
+  }
+  tabs.addEventListener('change', () => { if (!restoring) save(true); });
+  form.addEventListener('change', e => { if(e.target.matches('select')) save(true); });
+  form.addEventListener('reset', () => save(false));
+  if(location.search.includes('vista=')) restore();
+  window.addEventListener('popstate', restore);
+});</script>
 </body>
 </html>
