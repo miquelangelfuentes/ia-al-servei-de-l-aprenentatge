@@ -7,7 +7,7 @@ const accents = {
 const views = {tasca: "activitats", competencia: "descriptors", material: "materials"};
 const questions = ["", "Què és la IA?", "Com es fa servir?", "Quins riscos i límits té?", "Quin paper tenen el pensament crític i l’autonomia?"];
 const byId = new Map(CATALEG_CAT.map(entry => [entry.id, entry]));
-const size = 20;
+const size = 8;
 const get = id => document.getElementById(id);
 const form = get("filters");
 const results = get("entries");
@@ -372,6 +372,7 @@ function render(focusFirst = false) {
   get("prev").disabled = pageNumber === 1;
   get("next").disabled = pageNumber === max;
   get("next").parentElement.hidden = max < 2;
+  results.dispatchEvent(new CustomEvent("catalog-page",{detail:{current:pageNumber,max}}));
   if (focusFirst) results.querySelector("summary")?.focus();
 }
 
