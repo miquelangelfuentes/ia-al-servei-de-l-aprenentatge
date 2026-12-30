@@ -86,6 +86,11 @@ body #entries:has(>.entry),body .module-grid,body #entries .glossary{grid-templa
   line-height:1.35;
 }
 .topic-home .topic-list button>span {min-width:0;text-align:left}
+</style><style>
+.topic-home .topic-list button>span {display:flex;flex-direction:column;align-self:stretch;flex:1}
+.topic-home .topic-list .topic-description {display:block;margin:6px 0 10px;color:var(--muted);font-size:.94rem;line-height:1.45;font-weight:400}
+.topic-home .topic-list .topic-count {margin-top:auto}
+@media(max-width:40rem){.topic-home .topic-list button{padding:12px}.topic-home .topic-list .topic-description{font-size:.875rem;line-height:1.4}}
 </style></head>
 <body>
   <a class="skip" href="#contingut">Aneu al contingut</a>
@@ -327,6 +332,16 @@ document.addEventListener('DOMContentLoaded', () => {
   topics.className = 'topic-list';
   topics.setAttribute('role','group');
   topics.setAttribute('aria-label','Etapes educatives');
+  const topicDescriptions = {
+    "0": "Jocs per explorar quins aparells parlen i com responen.",
+    "1": "Primeres instruccions per a una màquina i exemples per ensenyar-li patrons.",
+    "2": "Activitats per descobrir com interpreta i crea textos la IA.",
+    "3": "Comparació de textos i debats sobre autoria i propietat intel·lectual.",
+    "4": "Anàlisi de biaixos culturals, indicacions en diverses llengües i normativa europea.",
+    "5": "Tasques del sector professional per practicar càlculs, comunicació i verificació de fonts.",
+    "6": "Usos i límits de la IA en la recerca i la producció de coneixement.",
+    "": "Activitats, descriptors i materials des d’infantil fins a l’educació superior."
+};
   function topic(title,key,value) {
     const b = document.createElement('button');
     b.type = 'button';
@@ -336,7 +351,10 @@ document.addEventListener('DOMContentLoaded', () => {
     const count = document.createElement('small');
     count.className = 'topic-count';
     count.textContent = total + (total === 1 ? ' activitat' : ' activitats');
-    label.append(document.createTextNode(title),count);
+    const description = document.createElement('span');
+    description.className = 'topic-description';
+    description.textContent = topicDescriptions[value] || '';
+    label.append(document.createTextNode(title),description,count);
     b.append(icon(key),label);
     b.onclick = () => choose(value);
     topics.append(b);
